@@ -16,6 +16,8 @@ class World:
                     raise ValueError(f"Unknown terrain: {terrain}")
 
         self.terrain_grid = [list(row) for row in terrain_grid]
+        self.rows = len(terrain_grid)
+        self.cols = len(terrain_grid[0])
 
     def get_terrain(self, row, col):
         return self.terrain_grid[row][col]
@@ -24,11 +26,11 @@ class World:
         neighbors = []
         if col > 0:
             neighbors.append((row, col - 1))  # left
-        if col < len(self.terrain_grid[0]) - 1:
+        if col < self.cols - 1:
             neighbors.append((row, col + 1))  # right
         if row > 0:
             neighbors.append((row - 1, col))  # up
-        if row < len(self.terrain_grid) - 1:
+        if row < self.rows - 1:
             neighbors.append((row + 1, col))  # down
         return neighbors
 
