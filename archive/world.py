@@ -1,4 +1,4 @@
-from archive.config import terrain_data
+from config import terrain_data
 
 
 class World:
@@ -19,3 +19,21 @@ class World:
 
     def get_terrain(self, row, col):
         return self.terrain_grid[row][col]
+
+    def get_neighbors(self, row, col):
+        neighbors = []
+        if col > 0:
+            neighbors.append((row, col - 1))  # left
+        if col < len(self.terrain_grid[0]) - 1:
+            neighbors.append((row, col + 1))  # right
+        if row > 0:
+            neighbors.append((row - 1, col))  # up
+        if row < len(self.terrain_grid) - 1:
+            neighbors.append((row + 1, col))  # down
+        return neighbors
+
+    def get_owner(self, row, col, factions):
+        for faction in factions:
+            if (row, col) in faction.territory:
+                return faction
+        return None

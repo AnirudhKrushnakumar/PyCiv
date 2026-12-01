@@ -1,5 +1,5 @@
 import random
-from archive.config import terrain_data
+from config import terrain_data
 
 
 class Faction:
