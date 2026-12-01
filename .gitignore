@@ -1,0 +1,46 @@
+# Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+*.sublime-project
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and Databases
+*.log
+logs/
+*.sql
+*.sqlite
+*.db
+
+# Dependencies & Build Outputs
+node_modules/
+vendor/
+venv/
+.venv/
+__pycache__/
+dist/
+build/
+out/
+target/
+*.tmp
+*.temp
+*.cache
