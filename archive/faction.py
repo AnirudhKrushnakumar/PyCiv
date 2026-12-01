@@ -1,5 +1,5 @@
 import random
-from config import terrain_data
+from archive.config import terrain_data
 
 
 class Faction:
@@ -64,9 +64,7 @@ class Faction:
             self.territory.remove(coord)
             if coord == self.capital:
                 self.capital = (
-                    random.choice(list(self.territory))
-                    if self.territory
-                    else None
+                    random.choice(list(self.territory)) if self.territory else None
                 )
             return True
         return False
@@ -91,10 +89,7 @@ class Faction:
                 terrain = terrain_data[biome]
                 bonus = (
                     1.2
-                    if (
-                        self.focus_territory
-                        and biome == self.focus_territory
-                    )
+                    if (self.focus_territory and biome == self.focus_territory)
                     else 1.0
                 )
                 food_income += terrain.food * bonus
