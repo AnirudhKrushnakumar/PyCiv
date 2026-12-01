@@ -87,3 +87,12 @@ def render_winner(winner):
     else:
         print("  Game Over: All civilizations have perished.")
     print("*" * 45)
+
+
+def render_legend():
+    items = [
+        f"\033[90m{sym}\033[0m={biome:<10}" for biome, sym in terrain_symbols.items()
+    ]
+    print("\n--- Terrain Legend ---")
+    for i in range(0, len(items), 4):
+        print("  " + " ".join(items[i : i + 4]))
